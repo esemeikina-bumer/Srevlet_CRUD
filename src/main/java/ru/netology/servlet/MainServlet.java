@@ -1,21 +1,8 @@
 package ru.netology.servlet;
 
-//Этому серверу не хватает двух вещей:
-//
-//        Привести код в должный вид: вынести методы в константы, убрать дублирующийся код.
-//        Реализовать репозиторий — пока вместо репозитория установлена заглушка.
-//        Задача
-//        Осуществите рефакторинг кода.
-//        Реализуйте репозиторий с учётом того, что методы репозитория могут вызываться конкурентно, т. е. в разных потоках.
-//        Как должен работать save:
-//
-//        Если от клиента приходит пост с id=0, значит, это создание нового поста. Вы сохраняете его в списке и присваиваете ему
-//        новый id. Достаточно хранить счётчик с целым числом и увеличивать на 1 при создании каждого нового поста.
-//        Если от клиента приходит пост с id !=0, значит, это сохранение (обновление) существующего поста. Вы ищете его в списке по id и обновляете.
-//        Продумайте самостоятельно, что вы будете делать, если поста с таким id не оказалось: здесь могут быть разные стратегии.
-
-
-
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import ru.netology.config.AppConfig;
 import ru.netology.controller.PostController;
 import ru.netology.repository.PostRepository;
 import ru.netology.service.PostService;
@@ -35,9 +22,8 @@ public class MainServlet extends HttpServlet {
 
     @Override
     public void init() {
-        final var repository = new PostRepository();
-        final var service = new PostService(repository);
-        controller = new PostController(service);
+        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        controller = context.getBean(PostController.class);
     }
 
     @Override

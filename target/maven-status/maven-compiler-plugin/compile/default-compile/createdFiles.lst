@@ -1,5 +1,5 @@
-ru\netology\repository\Test.class
 ru\netology\controller\PostController.class
+ru\netology\config\AppConfig.class
 ru\netology\exception\NotFoundException.class
 ru\netology\servlet\MainServlet.class
 ru\netology\model\Post.class
