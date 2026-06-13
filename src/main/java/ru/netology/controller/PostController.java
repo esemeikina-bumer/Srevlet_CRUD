@@ -3,15 +3,19 @@ package ru.netology.controller;
 import ru.netology.exception.NotFoundException;
 import ru.netology.model.Post;
 import ru.netology.service.PostService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 
 import javax.servlet.http.HttpServletResponse;
 import java.io.BufferedReader;
 import java.io.IOException;
 import com.google.gson.Gson;
+@Controller
 
 public class PostController {
   private final PostService service;
   private final Gson gson = new Gson();
+  @Autowired
 
   public PostController(PostService service) {
     this.service = service;
